@@ -94,6 +94,20 @@
   }
   .btn.primary { background: var(--accent); color: var(--bg); }
   .btn:hover { opacity: 0.85; }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .gallery a { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; background: var(--line); }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; }
+  .gallery a:hover img { transform: scale(1.04); }
+  figure { margin: 16px 0 8px; }
+  figure img { width: 100%; max-width: 340px; border-radius: 6px; display: block; border: 1px solid var(--line); }
+  figcaption { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  @media (max-width: 600px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  .gallery.tall { margin: 12px 0 20px; }
+  .gallery.tall a { aspect-ratio: 3 / 4; }
+  .gifs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 8px; }
+  .gifs figure { margin: 0; }
+  .gifs img { width: 100%; max-width: none; border-radius: 6px; display: block; border: 1px solid var(--line); }
+  @media (max-width: 600px) { .gifs { grid-template-columns: 1fr; } }
   footer {
     border-top: 1px solid var(--line); padding: 32px 0 48px;
     font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -157,7 +171,22 @@
       <div class="meta">Research Assistant · Prof. Naseem Daher, AUB · September 2026 – present</div>
       <p>Early work on autonomous vehicles at intersections relied on deterministic models, which were too simple and led to the "freezing robot" problem. POMDP formulations captured the uncertainty but are PSPACE-hard to solve exactly. I study the current approach: learning policies with reinforcement learning.</p>
       <p>I train Deep Q-Network (DQN) agents in HighwayEnv and SUMO, tune hyperparameters with Bayesian optimization, and design reward functions.</p>
-      <p class="highlight">Reduced the crash rate from over 60% to below 20% at an unsignalized intersection with 15+ IDM drivers holding the right of way.</p>
+      <p class="highlight">Reduced the crash rate to below 20% (500-episode test) at an unsignalized intersection, using TTC-based reward shaping and a safety shield. The safest agents often froze, which shows the safety–progress trade-off behind the freezing robot problem.</p>
+      <div class="gifs">
+        <figure>
+          <img src="images/agv_yield_then_go.gif" alt="AGV slows down, yields to cross traffic, then turns" loading="lazy">
+          <figcaption>Yields: slows to a near stop for cross traffic, then turns (TTC + progress reward, shield).</figcaption>
+        </figure>
+        <figure>
+          <img src="images/agv_stop_wait_gap.gif" alt="AGV stops at the intersection and waits for a safe gap" loading="lazy">
+          <figcaption>Stops and waits several seconds for a safe gap before crossing (TTC reward, shield).</figcaption>
+        </figure>
+        <figure>
+          <img src="images/agv_freeze_idm.gif" alt="AGV and traffic stuck at the intersection until timeout" loading="lazy">
+          <figcaption>Freezing: the agent waits, but the simulated drivers never let it through.</figcaption>
+        </figure>
+      </div>
+      <p><strong>Current limitation:</strong> the other vehicles follow the Intelligent Driver Model (IDM), a simple car-following model that does not negotiate or yield at intersections. Faced with drivers that never make room, the agent is often right to wait, so many "timeouts" are reasonable freezing rather than a policy failure. More interactive traffic models are a next step.</p>
       <p>Next question: how to make this learning sample-efficient, for example by combining RL with model-based control such as MPC.</p>
     </div>
     <div class="item">
@@ -173,6 +202,14 @@
       <h3>8-bit breadboard computer</h3>
       <div class="meta">January 2026 – present</div>
       <p>Building an 8-bit computer from logic gates and integrated circuits on breadboards.</p>
+      <div class="gallery">
+        <a href="images/8bit_1.jpg" target="_blank" rel="noopener"><img src="images/8bit_1.jpg" alt="8-bit breadboard computer, photo 1" loading="lazy"></a>
+        <a href="images/8bit_2.jpg" target="_blank" rel="noopener"><img src="images/8bit_2.jpg" alt="8-bit breadboard computer, photo 2" loading="lazy"></a>
+        <a href="images/8bit_3.jpg" target="_blank" rel="noopener"><img src="images/8bit_3.jpg" alt="8-bit breadboard computer, photo 3" loading="lazy"></a>
+        <a href="images/8bit_4.jpg" target="_blank" rel="noopener"><img src="images/8bit_4.jpg" alt="8-bit breadboard computer, photo 4" loading="lazy"></a>
+        <a href="images/8bit_5.jpg" target="_blank" rel="noopener"><img src="images/8bit_5.jpg" alt="8-bit breadboard computer, photo 5" loading="lazy"></a>
+        <a href="images/8bit_6.jpg" target="_blank" rel="noopener"><img src="images/8bit_6.jpg" alt="8-bit breadboard computer, photo 6" loading="lazy"></a>
+      </div>
     </div>
     <div class="item">
       <h3>Personal cloud server</h3>
@@ -200,6 +237,14 @@
     <h2>Beyond the lab</h2>
     <ul class="plain">
       <li><strong>Triathlon:</strong> 1st place in my age category, Lebanese National Sprint Triathlon Championships (October 2026). Founder of the AUB Triathlon Community.</li>
+      <div class="gallery tall">
+        <a href="images/tri_1.jpg" target="_blank" rel="noopener"><img src="images/tri_1.jpg" alt="Exiting the swim" loading="lazy"></a>
+        <a href="images/tri_2.jpg" target="_blank" rel="noopener"><img src="images/tri_2.jpg" alt="On the bike" loading="lazy"></a>
+        <a href="images/tri_3.jpg" target="_blank" rel="noopener"><img src="images/tri_3.jpg" alt="On the run" loading="lazy"></a>
+        <a href="images/tri_4.jpg" target="_blank" rel="noopener"><img src="images/tri_4.jpg" alt="On the triathlon podium" loading="lazy"></a>
+        <a href="images/tri_5.jpg" target="_blank" rel="noopener"><img src="images/tri_5.jpg" alt="On the podium at a 2026 triathlon" loading="lazy"></a>
+        <a href="images/tri_6.jpg" target="_blank" rel="noopener"><img src="images/tri_6.jpg" alt="At the finish line" loading="lazy"></a>
+      </div>
       <li><strong>Track and Field:</strong> Most Valuable Player, AUB Varsity (2026).</li>
       <li><strong>Podcast:</strong> Head and host of the AUB Honor Society Cabinet podcast. <a href="PODCAST_LINK_HERE" target="_blank" rel="noopener">Watch the trailer</a>.</li>
       <li><strong>Competitions:</strong> NASA Space Apps Hackathon, top 7 in Lebanon (2024). ASME Engineering Festival, 1st place in elevator pitch (2024). Beycom Case Competition, 2nd place innovation award (2025). Toastmasters, best table topics speaker (2024).</li>
@@ -212,7 +257,7 @@
     <div class="buttons">
       <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
       <a class="btn" href="mailto:crk28@mail.aub.edu">crk28@mail.aub.edu</a>
-      <a class="btn" href="LINKEDIN_LINK_HERE" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://www.linkedin.com/in/charbelkhoueiry" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </section>
 
