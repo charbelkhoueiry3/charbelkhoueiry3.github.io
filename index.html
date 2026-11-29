@@ -192,8 +192,12 @@
           <figcaption>Freezing: the agent waits, but the simulated drivers never let it through.</figcaption>
         </figure>
       </div>
-      <p><strong>Current limitation:</strong> the other vehicles follow the Intelligent Driver Model (IDM), a simple car-following model that does not negotiate or yield at intersections. Faced with drivers that never make room, the agent is often right to wait, so many "timeouts" are reasonable freezing rather than a policy failure. More interactive traffic models are a next step.</p>
-      <p>Next question: how to make this learning sample-efficient, for example by combining RL with model-based control such as MPC.</p>
+      <p><strong>Current limitations:</strong></p>
+      <ul class="plain">
+        <li><strong>Simple traffic:</strong> the other cars use the Intelligent Driver Model (IDM), which never yields or negotiates, so the agent is often right to freeze.</li>
+        <li><strong>Discrete actions:</strong> DQN only chooses between a few speed commands, which limits smooth, precise driving.</li>
+        <li><strong>Sample inefficiency:</strong> like most RL, it needs millions of training steps. Next, I want to combine RL with model-based control such as MPC.</li>
+      </ul>
     </div>
     <div class="item">
       <h3>Amphibious UAV for wildfire suppression</h3>
