@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Charbel Khoueiry | ML, Control and Robotics</title>
+<title>Charbel Khoueiry</title>
 <meta name="description" content="Charbel Khoueiry, Electrical and Computer Engineering student at AUB, working at the intersection of machine learning, control and robotics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #fbfaf7;
@@ -26,11 +29,11 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.65;
-    font-size: 17px;
+    font-size: 16px;
   }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
   nav {
@@ -45,32 +48,32 @@
   nav .name { font-weight: bold; letter-spacing: 0.02em; text-decoration: none; color: var(--text); }
   nav ul { list-style: none; display: flex; gap: 20px; }
   nav a {
-    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
     font-size: 14px; color: var(--muted); text-decoration: none;
   }
   nav a:hover { color: var(--accent); }
   header { padding: 72px 0 48px; }
-  header h1 { font-size: 40px; line-height: 1.15; margin-bottom: 12px; font-weight: normal; }
+  header h1 { font-size: 40px; line-height: 1.15; margin-bottom: 12px; font-weight: 700; letter-spacing: -0.02em; }
   header .role {
-    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
     font-size: 15px; color: var(--muted); margin-bottom: 24px;
   }
-  header p.lead { font-size: 19px; max-width: 620px; }
+  header p.lead { font-size: 18px; max-width: 620px; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
   .tag {
-    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
     font-size: 13px; padding: 4px 12px; border-radius: 999px;
     background: var(--accent-soft); color: var(--accent);
   }
   section { padding: 40px 0; border-top: 1px solid var(--line); }
   h2 {
-    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
     font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em;
     color: var(--muted); margin-bottom: 24px; font-weight: 600;
   }
-  h3 { font-size: 19px; font-weight: bold; margin-bottom: 2px; }
+  h3 { font-size: 18px; font-weight: 600; margin-bottom: 2px; letter-spacing: -0.01em; }
   .meta {
-    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
     font-size: 14px; color: var(--muted); margin-bottom: 8px;
   }
   .item { margin-bottom: 32px; }
@@ -87,7 +90,7 @@
   a { color: var(--accent); }
   .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
   .btn {
-    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
     font-size: 14px; text-decoration: none;
     padding: 10px 18px; border-radius: 6px;
     border: 1px solid var(--accent); color: var(--accent);
@@ -100,8 +103,10 @@
   .gallery a:hover img { transform: scale(1.04); }
   figure { margin: 16px 0 8px; }
   figure img { width: 100%; max-width: 340px; border-radius: 6px; display: block; border: 1px solid var(--line); }
-  figcaption { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  figcaption { font-family: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); margin-top: 6px; }
   @media (max-width: 600px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  video.trailer { width: 100%; border-radius: 6px; margin: 12px 0 4px; background: #000; display: block; }
+  .gallery.two { grid-template-columns: repeat(2, 1fr); }
   .gallery.tall { margin: 12px 0 20px; }
   .gallery.tall a { aspect-ratio: 3 / 4; }
   .gifs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 8px; }
@@ -110,7 +115,7 @@
   @media (max-width: 600px) { .gifs { grid-template-columns: 1fr; } }
   footer {
     border-top: 1px solid var(--line); padding: 32px 0 48px;
-    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
     font-size: 13px; color: var(--muted);
   }
   @media (max-width: 600px) {
@@ -129,8 +134,9 @@
     <a class="name" href="#">Charbel Khoueiry</a>
     <ul>
       <li><a href="#research">Research</a></li>
+      <li class="hide-sm"><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li class="hide-sm"><a href="#personal">Personal</a></li>
+      <li class="hide-sm"><a href="#extracurriculars">Extracurriculars</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -196,30 +202,35 @@
     </div>
   </section>
 
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="item">
+      <h3>Teaching Assistant</h3>
+      <div class="meta">AUB Coding Coach Scholarship · January – May 2026</div>
+      <p>Gave a weekly 3-hour lab lecture and held office hours on data structures and algorithms in C++.</p>
+    </div>
+    <div class="item">
+      <h3>Tutor</h3>
+      <div class="meta">June 2023 – present</div>
+      <p>Tutoring students in engineering courses, IBDP courses, SAT math and English, and writing placement tests.</p>
+    </div>
+  </section>
+
   <section id="projects">
     <h2>Projects</h2>
     <div class="item">
       <h3>8-bit breadboard computer</h3>
       <div class="meta">January 2026 – present</div>
       <p>Building an 8-bit computer from logic gates and integrated circuits on breadboards.</p>
-      <div class="gallery">
-        <a href="images/8bit_1.jpg" target="_blank" rel="noopener"><img src="images/8bit_1.jpg" alt="8-bit breadboard computer, photo 1" loading="lazy"></a>
-        <a href="images/8bit_2.jpg" target="_blank" rel="noopener"><img src="images/8bit_2.jpg" alt="8-bit breadboard computer, photo 2" loading="lazy"></a>
-        <a href="images/8bit_3.jpg" target="_blank" rel="noopener"><img src="images/8bit_3.jpg" alt="8-bit breadboard computer, photo 3" loading="lazy"></a>
-        <a href="images/8bit_4.jpg" target="_blank" rel="noopener"><img src="images/8bit_4.jpg" alt="8-bit breadboard computer, photo 4" loading="lazy"></a>
-        <a href="images/8bit_5.jpg" target="_blank" rel="noopener"><img src="images/8bit_5.jpg" alt="8-bit breadboard computer, photo 5" loading="lazy"></a>
-        <a href="images/8bit_6.jpg" target="_blank" rel="noopener"><img src="images/8bit_6.jpg" alt="8-bit breadboard computer, photo 6" loading="lazy"></a>
+      <div class="gallery two">
+        <a href="images/8bit_1.jpg" target="_blank" rel="noopener"><img src="images/8bit_1.jpg" alt="8-bit computer on breadboards, close-up" loading="lazy"></a>
+        <a href="images/8bit_5.jpg" target="_blank" rel="noopener"><img src="images/8bit_5.jpg" alt="Full workbench with the 8-bit computer and tools" loading="lazy"></a>
       </div>
     </div>
     <div class="item">
       <h3>Personal cloud server</h3>
       <div class="meta">January 2026</div>
       <p>Turned an old laptop into a Linux home server for music, photos and video.</p>
-    </div>
-    <div class="item">
-      <h3>Teaching</h3>
-      <div class="meta">Teaching Assistant, AUB Coding Coach Scholarship · January – May 2026</div>
-      <p>Weekly 3-hour lab lectures and office hours on data structures and algorithms in C++.</p>
     </div>
   </section>
 
@@ -233,22 +244,38 @@
     </ul>
   </section>
 
-  <section id="personal">
-    <h2>Beyond the lab</h2>
-    <ul class="plain">
-      <li><strong>Triathlon:</strong> 1st place in my age category, Lebanese National Sprint Triathlon Championships (October 2026). Founder of the AUB Triathlon Community.</li>
+  <section id="extracurriculars">
+    <h2>Extracurriculars</h2>
+    <div class="item">
+      <h3>Triathlon</h3>
+      <div class="meta">Founder, AUB Triathlon Community · September 2024 – present</div>
+      <p>1st place in my age category at the Lebanese National Sprint Triathlon Championships (October 2026). Founded the AUB Triathlon Community and organized two aquathlons and a sprint triathlon with the Lebanese Triathlon Federation.</p>
       <div class="gallery tall">
         <a href="images/tri_1.jpg" target="_blank" rel="noopener"><img src="images/tri_1.jpg" alt="Exiting the swim" loading="lazy"></a>
         <a href="images/tri_2.jpg" target="_blank" rel="noopener"><img src="images/tri_2.jpg" alt="On the bike" loading="lazy"></a>
         <a href="images/tri_3.jpg" target="_blank" rel="noopener"><img src="images/tri_3.jpg" alt="On the run" loading="lazy"></a>
         <a href="images/tri_4.jpg" target="_blank" rel="noopener"><img src="images/tri_4.jpg" alt="On the triathlon podium" loading="lazy"></a>
         <a href="images/tri_5.jpg" target="_blank" rel="noopener"><img src="images/tri_5.jpg" alt="On the podium at a 2026 triathlon" loading="lazy"></a>
-        <a href="images/tri_6.jpg" target="_blank" rel="noopener"><img src="images/tri_6.jpg" alt="At the finish line" loading="lazy"></a>
+        <a href="images/tri_6.jpg" target="_blank" rel="noopener"><img src="images/tri_6.jpg" alt="2nd place on the podium, flexing" loading="lazy"></a>
       </div>
-      <li><strong>Track and Field:</strong> Most Valuable Player, AUB Varsity (2026).</li>
-      <li><strong>Podcast:</strong> Head and host of the AUB Honor Society Cabinet podcast. <a href="PODCAST_LINK_HERE" target="_blank" rel="noopener">Watch the trailer</a>.</li>
-      <li><strong>Competitions:</strong> NASA Space Apps Hackathon, top 7 in Lebanon (2024). ASME Engineering Festival, 1st place in elevator pitch (2024). Beycom Case Competition, 2nd place innovation award (2025). Toastmasters, best table topics speaker (2024).</li>
-    </ul>
+    </div>
+    <div class="item">
+      <h3>Head of Podcast, AUB Honor Society Cabinet</h3>
+      <div class="meta">September 2025 – present</div>
+      <p>Planning, hosting and editing podcast episodes, starting with the Dean of Engineering. <a href="https://www.linkedin.com/posts/charbelkhoueiry_after-kindergarten-you-go-to-middle-school-activity-7416370983885959168-cifd" target="_blank" rel="noopener">Watch the trailer on LinkedIn</a>.</p>
+      <video class="trailer" src="images/podcast_trailer.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+      <div class="meta">Plays muted by default; click the speaker icon for sound.</div>
+    </div>
+    <div class="item">
+      <h3>Athletics and competitions</h3>
+      <ul class="plain">
+        <li>Most Valuable Player, AUB Track and Field Varsity (2026)</li>
+        <li>NASA Space Apps Hackathon, top 7 teams in Lebanon (2024)</li>
+        <li>ASME Engineering Festival, 1st place in elevator pitch (2024)</li>
+        <li>Beycom Case Competition, 2nd place innovation award (2025)</li>
+        <li>Toastmasters, best table topics speaker (2024)</li>
+      </ul>
+    </div>
   </section>
 
   <section id="contact">
