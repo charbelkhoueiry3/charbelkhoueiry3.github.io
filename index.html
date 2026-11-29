@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charbel Khoueiry | ML, Control and Robotics</title>
+<meta name="description" content="Charbel Khoueiry, Electrical and Computer Engineering student at AUB, working at the intersection of machine learning, control and robotics.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --text: #1d1d1b;
+    --muted: #5f5e58;
+    --line: #e4e1d8;
+    --accent: #1f4e79;
+    --accent-soft: #e8eef5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413;
+      --text: #ecebe6;
+      --muted: #a3a199;
+      --line: #2e2d2a;
+      --accent: #8db4dc;
+      --accent-soft: #1e2a36;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 56px;
+  }
+  nav .name { font-weight: bold; letter-spacing: 0.02em; text-decoration: none; color: var(--text); }
+  nav ul { list-style: none; display: flex; gap: 20px; }
+  nav a {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 14px; color: var(--muted); text-decoration: none;
+  }
+  nav a:hover { color: var(--accent); }
+  header { padding: 72px 0 48px; }
+  header h1 { font-size: 40px; line-height: 1.15; margin-bottom: 12px; font-weight: normal; }
+  header .role {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 15px; color: var(--muted); margin-bottom: 24px;
+  }
+  header p.lead { font-size: 19px; max-width: 620px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .tag {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 13px; padding: 4px 12px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  h2 {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--muted); margin-bottom: 24px; font-weight: 600;
+  }
+  h3 { font-size: 19px; font-weight: bold; margin-bottom: 2px; }
+  .meta {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 14px; color: var(--muted); margin-bottom: 8px;
+  }
+  .item { margin-bottom: 32px; }
+  .item:last-child { margin-bottom: 0; }
+  .item p { margin-bottom: 8px; }
+  .highlight {
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 16px; margin: 12px 0;
+    color: var(--text);
+  }
+  ul.plain { list-style: none; }
+  ul.plain li { margin-bottom: 10px; padding-left: 18px; position: relative; }
+  ul.plain li::before { content: "—"; position: absolute; left: 0; color: var(--muted); }
+  a { color: var(--accent); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .btn {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 14px; text-decoration: none;
+    padding: 10px 18px; border-radius: 6px;
+    border: 1px solid var(--accent); color: var(--accent);
+  }
+  .btn.primary { background: var(--accent); color: var(--bg); }
+  .btn:hover { opacity: 0.85; }
+  footer {
+    border-top: 1px solid var(--line); padding: 32px 0 48px;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 13px; color: var(--muted);
+  }
+  @media (max-width: 600px) {
+    nav ul { gap: 12px; }
+    nav a { font-size: 13px; }
+    header { padding: 48px 0 32px; }
+    header h1 { font-size: 32px; }
+    .hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="name" href="#">Charbel Khoueiry</a>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li class="hide-sm"><a href="#personal">Personal</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header>
+    <h1>Charbel Khoueiry</h1>
+    <div class="role">Electrical and Computer Engineering · American University of Beirut</div>
+    <p class="lead">I work at the intersection of machine learning, control and robotics. My current research uses reinforcement learning to teach autonomous ground vehicles to cross informal intersections safely, and my focus is making that learning more sample-efficient.</p>
+    <div class="tags">
+      <span class="tag">Reinforcement Learning</span>
+      <span class="tag">Model Predictive Control</span>
+      <span class="tag">Autonomous Vehicles</span>
+      <span class="tag">Robotics</span>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>Education</h2>
+    <div class="item">
+      <h3>American University of Beirut</h3>
+      <div class="meta">2024 – 2028 (expected)</div>
+      <p>Bachelor of Engineering in Electrical and Computer Engineering, track in Control and Robotics, minor in Mathematics. Cumulative GPA 4.0/4.0, Dean's Honor List.</p>
+    </div>
+    <div class="item">
+      <h3>Uppsala University, Sweden</h3>
+      <div class="meta">Exchange semester · Spring 2027</div>
+      <p>Reinforcement Learning, Deep Learning, Automatic Control II, Human-Robot Interaction.</p>
+    </div>
+  </section>
+
+  <section id="research">
+    <h2>Research</h2>
+    <div class="item">
+      <h3>Reinforcement learning for AGVs at informal intersections</h3>
+      <div class="meta">Research Assistant · Prof. Naseem Daher, AUB · September 2026 – present</div>
+      <p>Early work on autonomous vehicles at intersections relied on deterministic models, which were too simple and led to the "freezing robot" problem. POMDP formulations captured the uncertainty but are PSPACE-hard to solve exactly. I study the current approach: learning policies with reinforcement learning.</p>
+      <p>I train Deep Q-Network (DQN) agents in HighwayEnv and SUMO, tune hyperparameters with Bayesian optimization, and design reward functions.</p>
+      <p class="highlight">Reduced the crash rate from over 60% to below 20% at an unsignalized intersection with 15+ IDM drivers holding the right of way.</p>
+      <p>Next question: how to make this learning sample-efficient, for example by combining RL with model-based control such as MPC.</p>
+    </div>
+    <div class="item">
+      <h3>Amphibious UAV for wildfire suppression</h3>
+      <div class="meta">Research Assistant · Dr. Bilal Kaddouh, AUB · August – December 2024</div>
+      <p>Prototyped a foam-dispensing amphibious unmanned aerial vehicle. Designed and built the foam-proportioning system using a peristaltic pump.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="item">
+      <h3>8-bit breadboard computer</h3>
+      <div class="meta">January 2026 – present</div>
+      <p>Building an 8-bit computer from logic gates and integrated circuits on breadboards.</p>
+    </div>
+    <div class="item">
+      <h3>Personal cloud server</h3>
+      <div class="meta">January 2026</div>
+      <p>Turned an old laptop into a Linux home server for music, photos and video.</p>
+    </div>
+    <div class="item">
+      <h3>Teaching</h3>
+      <div class="meta">Teaching Assistant, AUB Coding Coach Scholarship · January – May 2026</div>
+      <p>Weekly 3-hour lab lectures and office hours on data structures and algorithms in C++.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul class="plain">
+      <li><strong>Machine learning:</strong> reinforcement learning (DQN), Stable-Baselines3, HighwayEnv, SUMO, Bayesian optimization</li>
+      <li><strong>Programming:</strong> Python, C/C++, MATLAB/Simulink, Linux</li>
+      <li><strong>Hardware:</strong> RISC-V, Verilog, Quartus, SPICE, Proteus</li>
+      <li><strong>Languages:</strong> English and Arabic (fluent), French (basic)</li>
+    </ul>
+  </section>
+
+  <section id="personal">
+    <h2>Beyond the lab</h2>
+    <ul class="plain">
+      <li><strong>Triathlon:</strong> 1st place in my age category, Lebanese National Sprint Triathlon Championships (October 2026). Founder of the AUB Triathlon Community.</li>
+      <li><strong>Track and Field:</strong> Most Valuable Player, AUB Varsity (2026).</li>
+      <li><strong>Podcast:</strong> Head and host of the AUB Honor Society Cabinet podcast. <a href="PODCAST_LINK_HERE" target="_blank" rel="noopener">Watch the trailer</a>.</li>
+      <li><strong>Competitions:</strong> NASA Space Apps Hackathon, top 7 in Lebanon (2024). ASME Engineering Festival, 1st place in elevator pitch (2024). Beycom Case Competition, 2nd place innovation award (2025). Toastmasters, best table topics speaker (2024).</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>I am looking for summer 2027 research opportunities in learning-based control and robotics.</p>
+    <div class="buttons">
+      <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn" href="mailto:crk28@mail.aub.edu">crk28@mail.aub.edu</a>
+      <a class="btn" href="LINKEDIN_LINK_HERE" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">© 2026 Charbel Khoueiry · Beirut, Lebanon</div>
+</footer>
+
+</body>
+</html>
