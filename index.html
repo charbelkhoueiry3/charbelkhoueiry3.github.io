@@ -109,7 +109,7 @@
   .gallery.two { grid-template-columns: repeat(2, 1fr); }
   .gallery.tall { margin: 12px 0 20px; }
   .gallery.tall a { aspect-ratio: 3 / 4; }
-  .gifs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 8px; }
+  .gifs { display: grid; grid-template-columns: 1fr; max-width: 420px; gap: 12px; margin: 16px 0 8px; }
   .gifs figure { margin: 0; }
   .gifs img { width: 100%; max-width: none; border-radius: 6px; display: block; border: 1px solid var(--line); }
   @media (max-width: 600px) { .gifs { grid-template-columns: 1fr; } }
@@ -124,6 +124,17 @@
     header { padding: 48px 0 32px; }
     header h1 { font-size: 32px; }
     .hide-sm { display: none; }
+  }
+  html { scroll-behavior: smooth; }
+  section { scroll-margin-top: 72px; }
+  .side { display: none; }
+  @media (min-width: 1200px) {
+    .side { display: block; position: fixed; top: 120px; left: calc(50% - 380px - 200px); width: 160px; }
+    .side ul { list-style: none; border-left: 2px solid var(--line); }
+    .side a { display: block; padding: 6px 0 6px 14px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted, #666); text-decoration: none; font-size: 14px; }
+    .side a:hover { color: var(--accent); }
+    .side a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+    nav ul { display: none; }
   }
 </style>
 </head>
@@ -141,6 +152,16 @@
     </ul>
   </div>
 </nav>
+
+<aside class="side" aria-label="Sections">
+  <ul>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#extracurriculars">Extracurriculars</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</aside>
 
 <div class="wrap">
 
@@ -165,7 +186,7 @@
     </div>
     <div class="item">
       <h3>Uppsala University, Sweden</h3>
-      <div class="meta">Exchange semester · Spring 2027 (expected)</div>
+      <div class="meta">Erasmus+ exchange semester · Spring 2027</div>
       <p>Reinforcement Learning, Deep Learning, Automatic Control II, Human-Robot Interaction.</p>
     </div>
   </section>
@@ -175,28 +196,26 @@
     <div class="item">
       <h3>Reinforcement learning for AGVs at informal intersections</h3>
       <div class="meta">Research Assistant · Prof. Naseem Daher, AUB · September 2026 – present</div>
-      <p>Early work on autonomous vehicles at intersections relied on deterministic models, which were too simple and led to the "freezing robot" problem. Research shifted towards POMDP formulations which captured the complexity but are PSPACE-hard to solve exactly. The current approach, and where my research is focused is: reinforcement learning.</p>
-      <p>I train Deep Q-Network (DQN) agents in HighwayEnv and SUMO, tune hyperparameters with Bayesian optimization, and design/shape reward functions.</p>
-      <p class="highlight">Reduced the crash rate to below 20% (500-episode test) at an unsignalized intersection, using TTC-based reward shaping and a safety shield. The safest agents often froze, which shows the safety–progress trade-off behind the freezing robot problem.</p>
+      <p>Early work on autonomous vehicles at intersections relied on deterministic models, which were too simple and led to the "freezing robot" problem. POMDP formulations captured the uncertainty but are PSPACE-hard to solve exactly. I study the current approach: learning policies with reinforcement learning.</p>
+      <p>I train Deep Q-Network (DQN) agents, now moving to Proximal Policy Optimization (PPO), in HighwayEnv and SUMO, design reward functions, and tune hyperparameters and reward weights with Bayesian optimization.</p>
+      <p class="highlight">Reduced the crash rate to below 20% (500-episode test) at an unsignalized intersection, using time-to-collision (TTC) reward shaping and a safety shield. The safest agents often froze, which shows the safety–progress trade-off behind the freezing robot problem.</p>
       <div class="gifs">
         <figure>
-          <img src="images/agv_yield_then_go.gif" alt="AGV slows down, yields to cross traffic, then turns" loading="lazy">
-          <figcaption>Yields: slows to a near stop for cross traffic, then turns (TTC + progress reward, shield).</figcaption>
-        </figure>
-        <figure>
-          <img src="images/agv_stop_wait_gap.gif" alt="AGV stops at the intersection and waits for a safe gap" loading="lazy">
-          <figcaption>Stops and waits several seconds for a safe gap before crossing (TTC reward, shield).</figcaption>
-        </figure>
-        <figure>
-          <img src="images/agv_freeze_idm.gif" alt="AGV and traffic stuck at the intersection until timeout" loading="lazy">
-          <figcaption>Freezing: the agent waits, but the simulated drivers never let it through.</figcaption>
+          <img src="images/agv_yield_then_go.gif" alt="AGV creeps forward, waits for cross traffic, then turns" loading="lazy">
+          <figcaption>Creeping: the agent edges forward slowly, waits for cross traffic to clear, then turns (TTC + progress reward, safety shield).</figcaption>
         </figure>
       </div>
-      <p><strong>Current limitations:</strong></p>
+      <p><strong>Limitations:</strong> simple IDM traffic, discrete DQN actions and sample inefficiency.</p>
+      <p><strong>Current focus:</strong></p>
       <ul class="plain">
-        <li><strong>Simple traffic:</strong> the other cars use the Intelligent Driver Model (IDM).</li>
-        <li><strong>Discrete actions:</strong> DQN only chooses between a few speed commands.</li>
-        <li><strong>Sample inefficiency:</strong> like most RL, it needs millions of training steps.</li>
+        <li>Making creeping behaviour reliable: edging forward to find a gap instead of freezing.</li>
+        <li>Attention-based networks so the agent focuses on the vehicles that matter.</li>
+        <li>DQN variants (e.g. Double and Dueling DQN) and Proximal Policy Optimization (PPO).</li>
+      </ul>
+      <p><strong>Future work:</strong></p>
+      <ul class="plain">
+        <li>Combining reinforcement learning with model predictive control (MPC).</li>
+        <li>Physics-informed learning to improve sample efficiency.</li>
       </ul>
     </div>
     <div class="item">
@@ -226,9 +245,8 @@
       <h3>8-bit breadboard computer</h3>
       <div class="meta">January 2026 – present</div>
       <p>Building an 8-bit computer from logic gates and integrated circuits on breadboards.</p>
-      <div class="gallery two">
+      <div class="gallery" style="grid-template-columns:1fr;max-width:340px">
         <a href="images/8bit_1.jpg" target="_blank" rel="noopener"><img src="images/8bit_1.jpg" alt="8-bit computer on breadboards, close-up" loading="lazy"></a>
-        <a href="images/8bit_5.jpg" target="_blank" rel="noopener"><img src="images/8bit_5.jpg" alt="Full workbench with the 8-bit computer and tools" loading="lazy"></a>
       </div>
     </div>
     <div class="item">
@@ -241,8 +259,8 @@
   <section id="skills">
     <h2>Skills</h2>
     <ul class="plain">
-      <li><strong>Machine learning:</strong> reinforcement learning (DQN), Stable-Baselines3, HighwayEnv, SUMO, Bayesian optimization</li>
-      <li><strong>Programming:</strong> Python, C/C++, MATLAB/Simulink, Linux</li>
+      <li><strong>Machine learning:</strong> reinforcement learning (DQN, PPO), Stable-Baselines3, HighwayEnv, SUMO, Bayesian optimization</li>
+      <li><strong>Programming:</strong> Python, C/C++, MATLAB/Simulink</li>
       <li><strong>Hardware:</strong> RISC-V, Verilog, Quartus, SPICE, Proteus</li>
       <li><strong>Languages:</strong> English and Arabic (fluent), French (basic)</li>
     </ul>
@@ -267,7 +285,7 @@
       <h3>Head of Podcast, AUB Honor Society Cabinet</h3>
       <div class="meta">September 2025 – present</div>
       <p>Planning, hosting and editing podcast episodes, starting with the Dean of Engineering. <a href="https://www.linkedin.com/posts/charbelkhoueiry_after-kindergarten-you-go-to-middle-school-activity-7416370983885959168-cifd" target="_blank" rel="noopener">Watch the trailer on LinkedIn</a>.</p>
-      <video class="trailer" src="images/podcast_trailer.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+      <video class="trailer" src="images/podcast_trailer_v2.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
       <div class="meta">Plays muted by default; click the speaker icon for sound.</div>
     </div>
     <div class="item">
@@ -284,7 +302,7 @@
 
   <section id="contact">
     <h2>Contact</h2>
-    <p>I am looking for summer 2027 research opportunities in learning-based control and robotics.</p>
+    <p>I am looking for summer 2027 research opportunities in machine learning, control and robotics.</p>
     <div class="buttons">
       <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
       <a class="btn" href="mailto:crk28@mail.aub.edu">crk28@mail.aub.edu</a>
@@ -298,5 +316,18 @@
   <div class="wrap">© 2026 Charbel Khoueiry · Beirut, Lebanon</div>
 </footer>
 
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.side a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function upd(){
+    var y=window.scrollY+160, cur=0;
+    secs.forEach(function(sec,i){ if(sec && sec.offsetTop<=y) cur=i; });
+    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4) cur=secs.length-1;
+    links.forEach(function(a,i){ a.classList.toggle('active', i===cur && window.scrollY>200); });
+  }
+  window.addEventListener('scroll',upd,{passive:true}); upd();
+})();
+</script>
 </body>
 </html>
