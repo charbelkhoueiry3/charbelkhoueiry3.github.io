@@ -109,7 +109,7 @@
   .gallery.two { grid-template-columns: repeat(2, 1fr); }
   .gallery.tall { margin: 12px 0 20px; }
   .gallery.tall a { aspect-ratio: 3 / 4; }
-  .gifs { display: grid; grid-template-columns: 1fr; max-width: 420px; gap: 12px; margin: 16px 0 8px; }
+  .gifs { display: grid; grid-template-columns: 1fr; max-width: 280px; gap: 12px; margin: 16px 0 8px; }
   .gifs figure { margin: 0; }
   .gifs img { width: 100%; max-width: none; border-radius: 6px; display: block; border: 1px solid var(--line); }
   @media (max-width: 600px) { .gifs { grid-template-columns: 1fr; } }
@@ -125,8 +125,7 @@
     header h1 { font-size: 32px; }
     .hide-sm { display: none; }
   }
-  html { scroll-behavior: smooth; }
-  section { scroll-margin-top: 72px; }
+  section, header { scroll-margin-top: 72px; }
   .side { display: none; }
   @media (min-width: 1200px) {
     .side { display: block; position: fixed; top: 120px; left: calc(50% - 380px - 200px); width: 160px; }
@@ -136,6 +135,10 @@
     .side a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
     nav ul { display: none; }
   }
+  .vids { display: grid; grid-template-columns: repeat(2, 280px); gap: 12px; margin: 16px 0 8px; }
+  .vids figure { margin: 0; }
+  .vids video { width: 100%; border-radius: 6px; display: block; border: 1px solid var(--line); background: #000; }
+  @media (max-width: 640px) { .vids { grid-template-columns: 280px; } }
 </style>
 </head>
 <body>
@@ -155,6 +158,8 @@
 
 <aside class="side" aria-label="Sections">
   <ul>
+    <li><a href="#about-me">About me</a></li>
+    <li><a href="#education">Education</a></li>
     <li><a href="#research">Research</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -165,7 +170,7 @@
 
 <div class="wrap">
 
-  <header>
+  <header id="about-me">
     <h1>Charbel Khoueiry</h1>
     <div class="role">Electrical and Computer Engineering · American University of Beirut</div>
     <p class="lead">I work at the intersection of machine learning, control and robotics. My current research uses reinforcement learning to teach autonomous ground vehicles to cross informal intersections safely, and my focus is making that learning more sample-efficient.</p>
@@ -177,7 +182,7 @@
     </div>
   </header>
 
-  <section id="about">
+  <section id="education">
     <h2>Education</h2>
     <div class="item">
       <h3>American University of Beirut</h3>
@@ -242,6 +247,15 @@
   <section id="projects">
     <h2>Projects</h2>
     <div class="item">
+      <h3>Gantry crane: anti-sway control and inverted pendulum</h3>
+      <div class="meta">EECE 460 course project · Fall 2026</div>
+      <p>Designed and tested controllers on a lab gantry crane: position control, anti-sway control, and balancing an inverted pendulum against disturbances.</p>
+      <div class="vids">
+        <figure><video src="images/inverted_pendulum.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Inverted pendulum swing-up and disturbance rejection"></video><figcaption>Inverted pendulum</figcaption></figure>
+        <figure><video src="images/gantry_antisway.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Gantry crane with position control, anti-sway control, and both"></video><figcaption>Anti-sway control</figcaption></figure>
+      </div>
+    </div>
+    <div class="item">
       <h3>8-bit breadboard computer</h3>
       <div class="meta">January 2026 – present</div>
       <p>Building an 8-bit computer from logic gates and integrated circuits on breadboards.</p>
@@ -289,13 +303,13 @@
       <div class="meta">Plays muted by default; click the speaker icon for sound.</div>
     </div>
     <div class="item">
-      <h3>Athletics and competitions</h3>
+      <h3>Awards</h3>
       <ul class="plain">
-        <li>Most Valuable Player, AUB Track and Field Varsity (2026)</li>
-        <li>NASA Space Apps Hackathon, top 7 teams in Lebanon (2024)</li>
-        <li>ASME Engineering Festival, 1st place in elevator pitch (2024)</li>
-        <li>Beycom Case Competition, 2nd place innovation award (2025)</li>
-        <li>Toastmasters, best table topics speaker (2024)</li>
+        <li>Most Valuable Player, AUB Track and Field Varsity (July 2026)</li>
+        <li>Beycom Case Competition, 2nd place innovation award (April 2025)</li>
+        <li>Toastmasters, best table topics speaker (November 2024)</li>
+        <li>ASME Engineering Festival, 1st place in elevator pitch (October 2024)</li>
+        <li>NASA Space Apps Hackathon, top 7 teams in Lebanon (October 2024)</li>
       </ul>
     </div>
   </section>
@@ -324,9 +338,19 @@
     var y=window.scrollY+160, cur=0;
     secs.forEach(function(sec,i){ if(sec && sec.offsetTop<=y) cur=i; });
     if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4) cur=secs.length-1;
-    links.forEach(function(a,i){ a.classList.toggle('active', i===cur && window.scrollY>200); });
+    links.forEach(function(a,i){ a.classList.toggle('active', i===cur); });
   }
   window.addEventListener('scroll',upd,{passive:true}); upd();
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href'); var t=id==='#'?document.body:document.querySelector(id); if(!t) return;
+      e.preventDefault();
+      var start=window.scrollY, end=Math.max(0,t.getBoundingClientRect().top+start-72), d=end-start, t0=null, dur=600;
+      function step(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/dur); var e2=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+        window.scrollTo(0,start+d*e2); if(k<1) requestAnimationFrame(step); else history.replaceState(null,'',id); }
+      requestAnimationFrame(step);
+    });
+  });
 })();
 </script>
 </body>
