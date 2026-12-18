@@ -202,16 +202,16 @@
       <h3>Reinforcement learning for AGVs at informal intersections</h3>
       <div class="meta">Research Assistant · Prof. Naseem Daher, AUB · September 2026 – present</div>
       <p>Early work on autonomous vehicles at intersections relied on deterministic models, which were too simple and led to the "freezing robot" problem. POMDP formulations captured the uncertainty but are PSPACE-hard to solve exactly. I study the current approach: learning policies with reinforcement learning.</p>
-      <p>I train Deep Q-Network (DQN) agents, now moving to Proximal Policy Optimization (PPO), in HighwayEnv and SUMO, design reward functions, and tune hyperparameters and reward weights with Bayesian optimization.</p>
-      <p class="highlight">Reduced the crash rate to below 20% (500-episode test) at an unsignalized intersection, using time-to-collision (TTC) reward shaping and a safety shield. The safest agents often froze, which shows the safety–progress trade-off behind the freezing robot problem.</p>
+      <p>I trained Deep Q-Network (DQN) agents in HighwayEnv, then built a SUMO intersection with dense, mixed traffic (cars, motorcycles, trucks, buses) and compared DQN, PPO, PPO with an attention network, and PPO with a safety constraint.</p>
+      <p class="highlight">PPO with an attention network reduced the crash rate to 2.5% with 91% arrivals (600-episode test over light, normal and dense traffic), against 36% crashes for a blind policy and 20% for plain PPO.</p>
       <div class="gifs">
         <figure>
-          <img src="images/agv_yield_then_go.gif" alt="AGV creeps forward, waits for cross traffic, then turns" loading="lazy">
-          <figcaption>Creeping: the agent edges forward slowly, waits for cross traffic to clear, then turns (TTC + progress reward, safety shield).</figcaption>
+          <img src="images/agv_sumo_attention.gif" alt="AGV turning left through dense mixed traffic in SUMO" loading="lazy">
+          <figcaption>PPO + attention turning left through dense mixed traffic in SUMO (ego in red).</figcaption>
         </figure>
       </div>
-      <p><strong>Limitations:</strong> simple IDM traffic, discrete DQN actions and sample inefficiency.</p>
-      <p><strong>Current focus:</strong> reliable creeping instead of freezing, attention-based networks, DQN variants (Double, Dueling) and PPO.</p>
+      <p><strong>Limitations:</strong> one maneuver, no occluded vehicles, simulation only.</p>
+      <p><strong>Current focus:</strong> occlusion with creeping, recurrent PPO, and safe reinforcement learning.</p>
       <p><strong>Future work:</strong> combining reinforcement learning with model predictive control (MPC) and physics-informed learning.</p>
       <div class="buttons">
         <a class="btn primary" href="https://charbelkhoueiry3.github.io/agv-unsignalized-intersection/" target="_blank" rel="noopener">Project page</a>
