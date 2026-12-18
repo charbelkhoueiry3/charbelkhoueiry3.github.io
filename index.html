@@ -110,6 +110,7 @@
   .gallery.tall { margin: 12px 0 20px; }
   .gallery.tall a { aspect-ratio: 3 / 4; }
   .gifs { display: grid; grid-template-columns: 1fr; max-width: 280px; gap: 12px; margin: 16px 0 8px; }
+  .gifs.two { grid-template-columns: 1fr 1fr; max-width: 580px; }
   .gifs figure { margin: 0; }
   .gifs img { width: 100%; max-width: none; border-radius: 6px; display: block; border: 1px solid var(--line); }
   @media (max-width: 600px) { .gifs { grid-template-columns: 1fr; } }
@@ -204,10 +205,14 @@
       <p>Early work on autonomous vehicles at intersections relied on deterministic models, which were too simple and led to the "freezing robot" problem. POMDP formulations captured the uncertainty but are PSPACE-hard to solve exactly. I study the current approach: learning policies with reinforcement learning.</p>
       <p>I trained Deep Q-Network (DQN) agents in HighwayEnv, then built a SUMO intersection with dense, mixed traffic (cars, motorcycles, trucks, buses) and compared DQN, PPO, PPO with an attention network, and PPO with a safety constraint.</p>
       <p class="highlight">PPO with an attention network reduced the crash rate to 2.5% with 91% arrivals (600-episode test over light, normal and dense traffic), against 36% crashes for a blind policy and 20% for plain PPO.</p>
-      <div class="gifs">
+      <div class="gifs two">
         <figure>
-          <img src="images/agv_sumo_attention.gif" alt="AGV slowing for a crossing car, then turning left in SUMO" loading="lazy">
-          <figcaption>PPO + attention slows for a crossing car, then turns left in SUMO (ego in red).</figcaption>
+          <img src="images/agv_yield_then_go.gif" alt="AGV creeps forward, waits for cross traffic, then turns in HighwayEnv" loading="lazy">
+          <figcaption>HighwayEnv, DQN: creeps forward, waits for cross traffic, then turns.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/agv_sumo_attention.gif" alt="AGV stops for crossing trucks, then turns left in SUMO" loading="lazy">
+          <figcaption>SUMO, PPO + attention: stops for crossing trucks, then turns left (ego in red).</figcaption>
         </figure>
       </div>
       <p><strong>Limitations:</strong> one maneuver, no occluded vehicles, simulation only.</p>
